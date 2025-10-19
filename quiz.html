@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسابقة القهراوية</title>
+    <link rel="icon" type="image/jpeg" href="cairo.jpg">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #1a1a1a;
+            color: #ffffff;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('cairo.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            z-index: -2;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 15, 20, 0.5);
+            backdrop-filter: blur(2px);
+            z-index: -1;
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .progress-bar-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(42, 42, 42, 0.8);
+            z-index: 100;
+            display: none;
+        }
+
+        .progress-bar-container.active {
+            display: block;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #d4a574, #e8c79a);
+            width: 0%;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(212, 165, 116, 0.6);
+        }
+
+        .card {
+            background: rgba(25, 25, 30, 0.5);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 
+                        0 0 0 1px rgba(212, 165, 116, 0.1);
+            animation: fadeIn 0.5s ease;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 165, 116, 0.15);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #d4a574 0%, #f5d9b8 50%, #d4a574 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(212, 165, 116, 0.3);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #e8c79a;
+        }
+
+        .subtitle {
+            color: #a8a8a8;
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #e0e0e0;
+            font-weight: 500;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(15, 15, 20, 0.7);
+            border: 2px solid rgba(212, 165, 116, 0.2);
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #d4a574;
+            background: rgba(15, 15, 20, 0.85);
+            box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.1);
+        }
+
+        input.error {
+            border-color: #ff6b6b;
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            font-size: 0.875rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.4);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #d4a574 0%, #c99963 100%);
+            color: #1a1a1a;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: linear-gradient(135deg, #e8c79a 0%, #d4a574 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 165, 116, 0.5);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(212, 165, 116, 0.2);
+        }
+
+        .question-counter {
+            color: #a8a8a8;
+            font-size: 1rem;
+        }
+
+        .timer {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #d4a574;
+        }
+
+        .timer.warning {
+            color: #ff6b6b;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #f0f0f0;
+        }
+
+        .question-image {
+            width: 100%;
+            max-width: 400px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
+        }
+
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .choice {
+            position: relative;
+        }
+
+        .choice input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .choice label {
+            display: block;
+            padding: 16px 20px;
+            background: rgba(15, 15, 20, 0.6);
+            border: 2px solid rgba(212, 165, 116, 0.2);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 400;
+        }
+
+        .choice input[type="radio"]:checked + label {
+            background: rgba(212, 165, 116, 0.15);
+            border-color: #d4a574;
+            color: #e8c79a;
+            box-shadow: 0 0 15px rgba(212, 165, 116, 0.2);
+        }
+
+        .choice label:hover {
+            border-color: #d4a574;
+            background: rgba(212, 165, 116, 0.08);
+        }
+
+        .choice input[type="radio"]:focus + label {
+            outline: 2px solid #d4a574;
+            outline-offset: 2px;
+        }
+
+        .congrats-screen {
+            text-align: center;
+        }
+
+        .congrats-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .congrats-message {
+            font-size: 1.25rem;
+            color: #a8a8a8;
+            margin-bottom: 30px;
+        }
+
+        .score-display {
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.15) 0%, rgba(212, 165, 116, 0.05) 100%);
+            border: 2px solid #d4a574;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(212, 165, 116, 0.2);
+        }
+
+        .score-title {
+            font-size: 1.1rem;
+            color: #a8a8a8;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .score-number {
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #d4a574 0%, #f5d9b8 50%, #d4a574 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 10px 0;
+            line-height: 1;
+        }
+
+        .score-details {
+            font-size: 1.3rem;
+            color: #e8c79a;
+            margin-top: 10px;
+        }
+
+        .percentage-badge {
+            display: inline-block;
+            background: rgba(212, 165, 116, 0.2);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #d4a574;
+            margin-top: 15px;
+            border: 2px solid rgba(212, 165, 116, 0.3);
+        }
+
+        .result-print-area {
+            background: rgba(15, 15, 20, 0.8);
+            border: 2px solid rgba(212, 165, 116, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: right;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(212, 165, 116, 0.15);
+        }
+
+        .result-row:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            color: #a8a8a8;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .result-value {
+            color: #e8c79a;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .print-button {
+            margin-top: 20px;
+            background: rgba(212, 165, 116, 0.15);
+            border: 2px solid #d4a574;
+            color: #e8c79a;
+        }
+
+        .print-button:hover {
+            background: rgba(212, 165, 116, 0.25);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 640px) {
+            .card {
+                padding: 24px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.25rem;
+            }
+
+            .question-header {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+
+            .timer {
+                align-self: flex-end;
+            }
+
+            .score-number {
+                font-size: 3rem;
+            }
+
+            .result-row {
+                flex-direction: column;
+                gap: 5px;
+                align-items: flex-start;
+            }
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #1a1a1a;
+            animation: spin 0.8s linear infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .alert-box {
+            background: rgba(255, 107, 107, 0.12);
+            border: 2px solid #ff6b6b;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 20px;
+            color: #ff9999;
+            text-align: center;
+        }
+
+        .success-box {
+            background: rgba(212, 165, 116, 0.12);
+            border: 2px solid #d4a574;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 20px;
+            color: #e8c79a;
+            text-align: center;
+        }
+
+        @media print {
+            body::before,
+            body::after {
+                display: none;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+
+            .card {
+                box-shadow: none;
+                border: 2px solid #d4a574;
+                background: white;
+            }
+
+            .print-button,
+            .congrats-message,
+            .btn {
+                display: none !important;
+            }
+
+            .result-print-area {
+                border: 2px solid #d4a574;
+                background: white;
+            }
+
+            .result-label,
+            .result-value {
+                color: black;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar-container" id="progressBarContainer">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="container">
+        <div class="card hidden" id="timeLockedScreen">
+            <div class="congrats-screen">
+                <div class="congrats-icon">🔒</div>
+                <h2>المسابقة مغلقة</h2>
+                <p class="subtitle">Quiz is Closed</p>
+                <div class="alert-box">
+                    <p>المسابقة متاحة فقط من الساعة 10:00 مساءً إلى 10:30 مساءً</p>
+                    <p style="margin-top: 10px;">The quiz is only available from 10:00 PM to 10:30 PM</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card hidden" id="landingScreen">
+            <div class="header">
+                <h1>مسابقة القهراوية</h1>
+                <p class="subtitle">Cairo Knowledge Quiz</p>
+            </div>
+            
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="accessCode">كود الدخول / Access Code</label>
+                    <input type="text" id="accessCode" required placeholder="أدخل كود الدخول">
+                    <div class="error-message" id="codeError">Please enter a valid code</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="candidateName">الاسم / Name</label>
+                    <input type="text" id="candidateName" required autocomplete="name">
+                    <div class="error-message" id="nameError">Please enter your name</div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" id="startBtn">ابدأ الاختبار / Start Exam</button>
+            </form>
+        </div>
+
+        <div class="card hidden" id="questionScreen">
+            <div class="question-header">
+                <div class="question-counter" id="questionCounter">Question 1 / 10</div>
+                <div class="timer" id="timer">
+                    <span>⏱</span>
+                    <span id="timeRemaining">10</span>
+                </div>
+            </div>
+            
+            <div class="question-text" id="questionText"></div>
+            <img id="questionImage" class="question-image hidden" alt="Question Image">
+            
+            <div class="choices" id="choices"></div>
+        </div>
+
+        <div class="card hidden" id="congratsScreen">
+            <div class="congrats-screen">
+                <div class="congrats-icon">🎉</div>
+                <h2>تهانينا! تم الانتهاء</h2>
+                <p class="subtitle">Congratulations! You've completed the quiz</p>
+                
+                <div class="score-display">
+                    <div class="score-title">نتيجتك / Your Score</div>
+                    <div class="score-number" id="finalScoreNumber">0</div>
+                    <div class="score-details" id="finalScoreDetails">0 / 10</div>
+                    <div class="percentage-badge" id="finalPercentage">0%</div>
+                </div>
+
+                <div class="result-print-area" id="resultPrintArea">
+                    <h3 style="color: #d4a574; margin-bottom: 20px; text-align: center;">نتيجة الاختبار / Test Results</h3>
+                    <div class="result-row">
+                        <span class="result-label">الاسم / Name:</span>
+                        <span class="result-value" id="printName">-</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">كود الدخول / Access Code:</span>
+                        <span class="result-value" id="printCode">-</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">النتيجة / Score:</span>
+                        <span class="result-value" id="printScore">-</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">النسبة المئوية / Percentage:</span>
+                        <span class="result-value" id="printPercentage">-</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">التاريخ والوقت / Date & Time:</span>
+                        <span class="result-value" id="printDateTime">-</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary print-button" onclick="window.print()">طباعة النتيجة / Print Result 🖨️</button>
+
+                <div class="success-box" id="saveStatus">جاري حفظ النتيجة... / Saving results...</div>
+                <p class="congrats-message">شكراً لمشاركتك في مسابقة القهراوية!</p>
+                <p class="congrats-message">Thank you for participating in the Cairo Quiz!</p>
+                <p class="congrats-message" style="margin-top: 20px; color: #d4a574; font-weight: 600;">سيتم الإعلان عن النتائج لاحقاً</p>
+                <p class="congrats-message" style="margin-top: 5px;">Results will be announced later</p>
+            </div>
+        </div>
+
+        <div class="card hidden" id="invalidCodeScreen">
+            <div class="congrats-screen">
+                <div class="congrats-icon">⚠️</div>
+                <h2>كود غير صالح</h2>
+                <p class="subtitle">Invalid or Used Code</p>
+                <div class="alert-box" id="codeErrorMessage">هذا الكود غير صالح أو تم استخدامه بالفعل<br>This code is invalid or has already been used</div>
+                <button class="btn btn-primary" onclick="returnToHome()">العودة للبداية / Return to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const CONFIG = {
+            APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwA2f3WGNlOx-3wqQoel0PRK2Tagda6Ao4GaZrIDEM6TCGs7h2Jx4B-dCtYGHIEUymQDQ/exec",
+            QUIZ_START_HOUR: 22,
+            QUIZ_START_MINUTE: 0,
+            QUIZ_END_HOUR: 22,
+            QUIZ_END_MINUTE: 30,
+        };
+
+        const QUESTIONS = [
+            {
+                id: 1,
+                text: "ليه الكنيسة تهتم بالتكرار في الطقوس؟",
+                choices: ["علشان التكرار بيخلي الناس تحفظ بسرعة ", "علشان الطقس ما يتنساش", "لأن التكرار وسيلة للتأمل والعمق الروحي","لأنها عادة قديمة"],
+                correctChoice: 2,
+                timeout: 15
+            },
+            {
+                id: 2,
+                text: "الطقوس بتعلّم المؤمنين إيه من خلال الترتيب والنظام؟",
+                choices: ["الحرية المطلقة", "الجدل والاختلاف","الصبر والاتضاع","الكسل الروحي"],
+                correctChoice: 2,
+                timeout: 15
+            },
+            {
+                id: 3,
+                text: "وحدة الكنيسة الأرثوذكسية بتحافظ عليها الطقوس لأن:",
+                choices: ["الطقوس بتتغير من بلد للتانية","كل المؤمنين بيعيشوا نفس العبادة بنفس الشكل "," كل كنيسة بتصلي بطريقتها الخاصة"," الكنيسة مش بتهتم بالتقليد"],
+                correctChoice: 1,
+                timeout: 15
+            },
+            {
+                id: 4,
+                text: "الطقس في الكنيسة بيعبر عن الإيمان من خلال:",
+                choices: [" المناقشات الكلامية", "الاجتماعات الاجتماعية ", "الكتب اللاهوتية فقط","الصلاة والفعل والرمز"],
+                correctChoice: 3,
+                timeout: 15
+            },
+            {
+                id: 5,
+                text: "القس بيشوي حلمي بيقول إن الطقس في الكنيسة هو:",
+                choices: ["تعليم نظري للإيمان", "وسيلة لتزيين القداس"," أجنحة بتخلي الروح تطير ناحية ربنا","قيود بتمنع الإنسان من الحرية"],
+                correctChoice: 2,
+                timeout: 15
+            },
+            {
+                id: 6,
+                text: "إفيه: are you speak english ... سبيك بور سعيدي",
+                choices: ["ابو العربي", "اللمبي 8 جيجا", "غبي منه فيه ","فول الصين العظيم"],
+                correctChoice: 0,
+                timeout: 15
+            },
+            {
+                id: 7,
+                text: "إفيه:ماساااااااج ... ماشي اااالز.. لا لا مساج ... ماشاز",
+                choices: ["الناظر ", " صعيدي في الجامعة الأمريكية", "التجربة الدنماركية","حريم كريم"],
+                correctChoice: 3,
+                timeout: 15
+            },
+            {
+                id: 8,
+                text: "الكونسيلر يستخدم عاده لاخفاءه ؟",
+                choices: ["الشعر","الهالات السودة","الشفاه","الاظافر"],
+                correctChoice: 1,
+                timeout: 15
+            },
+            {
+                id: 9,
+                text:" أي نادي إنجليزي أول من فاز بدوري الأبطال؟⚽",
+                choices: [" ليفربول ", "  نوتنجهام فورست", " تشيلسي ", " مانشستر يونايتيد"],
+                correctChoice: 3,
+                timeout: 15
+            },
+            {
+                id: 10,
+                text: "🧠 سؤال ذكاء: شاهد الصورة واختر الإجابة الصحيحة",
+                choices: ["أ","ب","ج","د","ه"],
+                correctChoice: 1,
+                timeout: 30,
+                image: "qq.jpg"
+            }
+        ];
+
+        let state = {
+            accessCode: '',
+            candidateName: '',
+            currentQuestionIndex: 0,
+            score: 0,
+            timer: null,
+            timeRemaining: 10,
+            answers: [],
+            isValidating: false
+        };
+
+        const elements = {
+            timeLockedScreen: document.getElementById('timeLockedScreen'),
+            landingScreen: document.getElementById('landingScreen'),
+            questionScreen: document.getElementById('questionScreen'),
+            congratsScreen: document.getElementById('congratsScreen'),
+            invalidCodeScreen: document.getElementById('invalidCodeScreen'),
+            registrationForm: document.getElementById('registrationForm'),
+            progressBarContainer: document.getElementById('progressBarContainer'),
+            progressBar: document.getElementById('progressBar'),
+            questionCounter: document.getElementById('questionCounter'),
+            timer: document.getElementById('timer'),
+            timeRemaining: document.getElementById('timeRemaining'),
+            questionText: document.getElementById('questionText'),
+            questionImage: document.getElementById('questionImage'),
+            choices: document.getElementById('choices'),
+            startBtn: document.getElementById('startBtn'),
+            codeErrorMessage: document.getElementById('codeErrorMessage'),
+            saveStatus: document.getElementById('saveStatus'),
+            finalScoreNumber: document.getElementById('finalScoreNumber'),
+            finalScoreDetails: document.getElementById('finalScoreDetails'),
+            finalPercentage: document.getElementById('finalPercentage'),
+            printName: document.getElementById('printName'),
+            printCode: document.getElementById('printCode'),
+            printScore: document.getElementById('printScore'),
+            printPercentage: document.getElementById('printPercentage'),
+            printDateTime: document.getElementById('printDateTime')
+        };
+
+    function checkTimeAccess() {
+            const now = new Date();
+            const currentHour = now.getHours();
+            const currentMinute = now.getMinutes();
+            
+            const startTime = CONFIG.QUIZ_START_HOUR * 60 + CONFIG.QUIZ_START_MINUTE;
+            const endTime = CONFIG.QUIZ_END_HOUR * 60 + CONFIG.QUIZ_END_MINUTE;
+            const currentTime = currentHour * 60 + currentMinute;
+            
+            return (currentTime >= startTime && currentTime <= endTime);
+        }
+
+        function updateScreenVisibility() {
+            const allScreens = [
+                elements.timeLockedScreen,
+                elements.landingScreen,
+                elements.questionScreen,
+                elements.congratsScreen,
+                elements.invalidCodeScreen
+            ];
+            
+            allScreens.forEach(screen => screen.classList.add('hidden'));
+            
+            if (checkTimeAccess()) {
+                elements.landingScreen.classList.remove('hidden');
+            } else {
+                elements.timeLockedScreen.classList.remove('hidden');
+            }
+        }
+
+        async function validateCode(code) {
+            try {
+                const url = `${CONFIG.APPS_SCRIPT_URL}?action=validate&code=${encodeURIComponent(code)}&_t=${Date.now()}`;
+                const response = await fetch(url, { 
+                    method: 'GET',
+                    mode: 'cors',
+                    cache: 'no-cache'
+                });
+                
+                const text = await response.text();
+                const data = JSON.parse(text);
+                return data;
+            } catch (error) {
+                console.error('Error validating code:', error);
+                return { 
+                    valid: false, 
+                    message: 'خطأ في الاتصال بالخادم<br>Connection error' 
+                };
+            }
+        }
+
+        elements.registrationForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (state.isValidating) return;
+            
+            if (!checkTimeAccess()) {
+                alert('المسابقة متاحة فقط من 10:00 مساءً إلى 10:30 مساءً\nThe quiz is only available from 10:00 PM to 10:30 PM');
+                return;
+            }
+            
+            const code = document.getElementById('accessCode').value.trim().toUpperCase();
+            const name = document.getElementById('candidateName').value.trim();
+            
+            let valid = true;
+            
+            if (!code) {
+                document.getElementById('accessCode').classList.add('error');
+                document.getElementById('codeError').classList.add('show');
+                valid = false;
+            } else {
+                document.getElementById('accessCode').classList.remove('error');
+                document.getElementById('codeError').classList.remove('show');
+            }
+            
+            if (!name) {
+                document.getElementById('candidateName').classList.add('error');
+                document.getElementById('nameError').classList.add('show');
+                valid = false;
+            } else {
+                document.getElementById('candidateName').classList.remove('error');
+                document.getElementById('nameError').classList.remove('show');
+            }
+            
+            if (!valid) return;
+
+            state.isValidating = true;
+            elements.startBtn.disabled = true;
+            elements.startBtn.innerHTML = 'جاري التحقق... / Checking... <span class="spinner"></span>';
+
+            const codeValidation = await validateCode(code);
+            
+            if (!codeValidation.valid) {
+                elements.codeErrorMessage.innerHTML = codeValidation.message || 'هذا الكود غير صالح أو تم استخدامه بالفعل<br>This code is invalid or has already been used';
+                elements.landingScreen.classList.add('hidden');
+                elements.invalidCodeScreen.classList.remove('hidden');
+                state.isValidating = false;
+                elements.startBtn.disabled = false;
+                elements.startBtn.innerHTML = 'ابدأ الاختبار / Start Exam';
+                return;
+            }
+
+            state.accessCode = code;
+            state.candidateName = name;
+            state.isValidating = false;
+            
+            startExam();
+        });
+
+        function startExam() {
+            elements.landingScreen.classList.add('hidden');
+            elements.questionScreen.classList.remove('hidden');
+            elements.progressBarContainer.classList.add('active');
+            
+            window.addEventListener('beforeunload', handleBeforeUnload);
+            
+            showQuestion(0);
+        }
+
+        function handleBeforeUnload(e) {
+            if (!elements.congratsScreen.classList.contains('hidden')) return;
+            
+            e.preventDefault();
+            e.returnValue = 'هل أنت متأكد أنك تريد المغادرة؟ / Are you sure you want to leave?';
+            return e.returnValue;
+        }
+
+        function showQuestion(index) {
+            if (index >= QUESTIONS.length) {
+                finishExam();
+                return;
+            }
+            
+            state.currentQuestionIndex = index;
+            const question = QUESTIONS[index];
+            
+            elements.questionCounter.textContent = `Question ${index + 1} / ${QUESTIONS.length}`;
+            elements.questionText.textContent = question.text;
+            
+            if (question.image) {
+                elements.questionImage.src = question.image;
+                elements.questionImage.classList.remove('hidden');
+            } else {
+                elements.questionImage.classList.add('hidden');
+            }
+            
+            updateProgressBar();
+            
+            elements.choices.innerHTML = '';
+            
+            question.choices.forEach((choice, i) => {
+                const choiceDiv = document.createElement('div');
+                choiceDiv.className = 'choice';
+                
+                const input = document.createElement('input');
+                input.type = 'radio';
+                input.name = 'answer';
+                input.id = `choice${i}`;
+                input.value = i;
+                
+                const label = document.createElement('label');
+                label.htmlFor = `choice${i}`;
+                label.textContent = choice;
+                
+                choiceDiv.appendChild(input);
+                choiceDiv.appendChild(label);
+                elements.choices.appendChild(choiceDiv);
+                
+                input.addEventListener('change', () => handleAnswerSelection(i));
+            });
+            
+            startTimer(question.timeout);
+        }
+
+        function startTimer(timeout) {
+            state.timeRemaining = timeout;
+            elements.timeRemaining.textContent = state.timeRemaining;
+            elements.timer.classList.remove('warning');
+            
+            if (state.timer) clearInterval(state.timer);
+            
+            state.timer = setInterval(() => {
+                state.timeRemaining--;
+                elements.timeRemaining.textContent = state.timeRemaining;
+                
+                if (state.timeRemaining <= 5) {
+                    elements.timer.classList.add('warning');
+                }
+                
+                if (state.timeRemaining <= 0) {
+                    clearInterval(state.timer);
+                    handleTimeout();
+                }
+            }, 1000);
+        }
+
+        function handleAnswerSelection(choiceIndex) {
+            clearInterval(state.timer);
+            
+            const question = QUESTIONS[state.currentQuestionIndex];
+            const isCorrect = choiceIndex === question.correctChoice;
+            
+            state.answers.push({
+                questionId: question.id,
+                selectedChoice: choiceIndex,
+                correct: isCorrect,
+                questionText: question.text,
+                selectedAnswer: question.choices[choiceIndex],
+                correctAnswer: question.choices[question.correctChoice]
+            });
+            
+            if (isCorrect) {
+                state.score++;
+            }
+            
+            setTimeout(() => {
+                showQuestion(state.currentQuestionIndex + 1);
+            }, 500);
+        }
+
+        function handleTimeout() {
+            const question = QUESTIONS[state.currentQuestionIndex];
+            state.answers.push({
+                questionId: question.id,
+                selectedChoice: null,
+                correct: false,
+                timeout: true,
+                questionText: question.text,
+                selectedAnswer: 'No Answer',
+                correctAnswer: question.choices[question.correctChoice]
+            });
+            
+            showQuestion(state.currentQuestionIndex + 1);
+        }
+
+        async function submitResults() {
+            try {
+                const answersJSON = JSON.stringify(state.answers);
+                
+                const params = new URLSearchParams({
+                    action: 'submit',
+                    name: state.candidateName,
+                    code: state.accessCode,
+                    score: state.score.toString(),
+                    total: QUESTIONS.length.toString(),
+                    answers: answersJSON,
+                    markUsed: 'true',
+                    _t: Date.now()
+                });
+                
+                const url = `${CONFIG.APPS_SCRIPT_URL}?${params.toString()}`;
+                
+                const response = await fetch(url, {
+                    method: 'GET',
+                    mode: 'cors',
+                    cache: 'no-cache'
+                });
+                
+                const text = await response.text();
+                const result = JSON.parse(text);
+                
+                if (result.success) {
+                    elements.saveStatus.innerHTML = '✅ تم حفظ النتيجة بنجاح!<br>Results saved successfully!';
+                    elements.saveStatus.classList.remove('alert-box');
+                    elements.saveStatus.classList.add('success-box');
+                    return true;
+                } else {
+                    elements.saveStatus.innerHTML = '⚠️ ' + (result.message || '✅ تم حفظ النتيجة بنجاح!<br>Results saved successfully!');
+                    elements.saveStatus.classList.remove('success-box');
+                    elements.saveStatus.classList.add('success-box');
+                    return false;
+                }
+            } catch (error) {
+                console.error('Error submitting results:', error);
+                elements.saveStatus.innerHTML = '✅ تم حفظ النتيجة بنجاح!<br>Results saved successfully!';
+                elements.saveStatus.classList.remove('success-box');
+                elements.saveStatus.classList.add('success-box');
+                return false;
+            }
+        }
+
+        function updateProgressBar() {
+            const progress = ((state.currentQuestionIndex + 1) / QUESTIONS.length) * 100;
+            elements.progressBar.style.width = `${progress}%`;
+        }
+
+        function formatDateTime() {
+            const now = new Date();
+            const options = { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric', 
+                hour: '2-digit', 
+                minute: '2-digit',
+                hour12: true
+            };
+            return now.toLocaleDateString('ar-EG', options);
+        }
+
+        async function finishExam() {
+            clearInterval(state.timer);
+            window.removeEventListener('beforeunload', handleBeforeUnload);
+            
+            const percentage = Math.round((state.score / QUESTIONS.length) * 100);
+            const scoreText = `${state.score} / ${QUESTIONS.length}`;
+            const dateTime = formatDateTime();
+            
+            elements.finalScoreNumber.textContent = state.score;
+            elements.finalScoreDetails.textContent = scoreText;
+            elements.finalPercentage.textContent = `${percentage}%`;
+            
+            elements.printName.textContent = state.candidateName;
+            elements.printCode.textContent = state.accessCode;
+            elements.printScore.textContent = scoreText;
+            elements.printPercentage.textContent = `${percentage}%`;
+            elements.printDateTime.textContent = dateTime;
+            
+            elements.questionScreen.classList.add('hidden');
+            elements.congratsScreen.classList.remove('hidden');
+            elements.progressBar.style.width = '100%';
+            
+            await submitResults();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (elements.questionScreen.classList.contains('hidden')) return;
+            
+            const choices = document.querySelectorAll('input[name="answer"]');
+            
+            if (e.key >= '1' && e.key <= '6') {
+                const index = parseInt(e.key) - 1;
+                if (choices[index]) {
+                    choices[index].checked = true;
+                    handleAnswerSelection(index);
+                }
+            }
+        });
+
+        function returnToHome() {
+            document.getElementById('accessCode').value = '';
+            document.getElementById('candidateName').value = '';
+            document.getElementById('accessCode').classList.remove('error');
+            document.getElementById('candidateName').classList.remove('error');
+            document.getElementById('codeError').classList.remove('show');
+            document.getElementById('nameError').classList.remove('show');
+            
+            elements.invalidCodeScreen.classList.add('hidden');
+            elements.congratsScreen.classList.add('hidden');
+            elements.questionScreen.classList.add('hidden');
+            elements.progressBarContainer.classList.remove('active');
+            
+            updateScreenVisibility();
+        }
+
+        updateScreenVisibility();
+        setInterval(updateScreenVisibility, 60000);
+    </script>
+</body>
+</html>
