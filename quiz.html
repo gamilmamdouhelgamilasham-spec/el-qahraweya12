@@ -747,7 +747,11 @@
             printDateTime: document.getElementById('printDateTime')
         };
 
-    function checkTimeAccess() {
+ function checkTimeAccess() {
+
+            return true;
+            
+         
             const now = new Date();
             const currentHour = now.getHours();
             const currentMinute = now.getMinutes();
@@ -757,6 +761,7 @@
             const currentTime = currentHour * 60 + currentMinute;
             
             return (currentTime >= startTime && currentTime <= endTime);
+        
         }
 
         function updateScreenVisibility() {
@@ -1107,3 +1112,4 @@
 </body>
 
 </html>
+
